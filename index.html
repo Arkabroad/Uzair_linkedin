@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uzair Siddiqui , LinkedIn Rebuild Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0F1A;--ink2:#1E2535;--blue:#1A4FD6;--blue-mid:#2563EB;--blue-light:#3B82F6;--blue-pale:#EFF6FF;--blue-pale2:#DBEAFE;--slate:#64748B;--slate-light:#94A3B8;--rule:#E2E8F0;--bg:#F8FAFD;--white:#FFFFFF;--red-bg:#FEF2F2;--red:#991B1B;--red-mid:#DC2626;--green-bg:#F0FDF4;--green:#166534;--green-mid:#16A34A;--amber-bg:#FFFBEB;--amber:#92400E;--amber-mid:#D97706;--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65}
+.container{max-width:900px;margin:0 auto;padding:0 40px 100px}
+
+.cover{background:var(--ink);color:white;padding:72px 64px 56px;position:relative;overflow:hidden;min-height:320px}
+.cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(37,99,235,0.22) 0%,transparent 65%),radial-gradient(ellipse at 15% 80%,rgba(26,79,214,0.12) 0%,transparent 50%);pointer-events:none}
+.cover-inner{position:relative;z-index:1}
+.cover-kicker{font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--blue-light);text-transform:uppercase;margin-bottom:18px}
+.cover-name{font-family:var(--serif);font-size:52px;line-height:1.06;color:white;margin-bottom:16px}
+.cover-positioning{font-size:16px;color:rgba(255,255,255,0.58);font-weight:300;line-height:1.7;margin-bottom:40px;max-width:580px}
+.cover-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px}
+.chip{font-size:11px;font-weight:600;padding:6px 14px;border-radius:20px;letter-spacing:.04em}
+.chip-role{background:rgba(59,130,246,0.18);color:#93C5FD;border:1px solid rgba(59,130,246,0.3)}
+.chip-visa{background:rgba(74,222,128,0.12);color:#86EFAC;border:1px solid rgba(74,222,128,0.25)}
+.chip-city{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.55);border:1px solid rgba(255,255,255,0.12)}
+.cover-meta{font-size:11px;color:rgba(255,255,255,0.28);margin-top:8px}
+
+.section{margin:48px 0 0}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.section-title{font-family:var(--serif);font-size:28px;color:var(--ink);margin-bottom:24px;line-height:1.2}
+hr.rule{border:none;border-top:1px solid var(--rule);margin:40px 0}
+
+.s01-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:20px}
+.s01-card{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:20px}
+.s01-card-title{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:14px}
+.score-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.score-label{font-size:12px;color:var(--ink2);flex:1}
+.score-bar-bg{height:5px;background:var(--rule);border-radius:3px;flex:2}
+.score-bar-fill{height:5px;border-radius:3px;background:var(--blue-mid)}
+.score-val{font-size:11px;font-weight:600;color:var(--blue-mid);min-width:28px;text-align:right}
+.gap-list,.work-list{list-style:none;padding:0}
+.gap-list li,.work-list li{font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--rule);color:var(--ink2);line-height:1.45}
+.gap-list li::before{content:"x  ";color:var(--red-mid);font-weight:700}
+.work-list li::before{content:"ok  ";color:var(--green-mid);font-weight:700}
+.root-cause{background:var(--blue-pale);border:1px solid var(--blue-pale2);border-radius:8px;padding:14px 18px;font-size:13px;color:var(--ink2)}
+
+.two-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.four-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:20px}
+.card-title{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.card p{font-size:13.5px;color:var(--ink2);line-height:1.6;margin-bottom:6px}
+.card p:last-child{margin-bottom:0}
+.card strong{color:var(--ink);font-weight:600}
+
+.headline-before{background:var(--red-bg);border:1px solid #FECACA;border-radius:8px;padding:14px 18px;font-size:13px;color:var(--red);margin-bottom:6px}
+.headline-after{background:var(--green-bg);border:1px solid #BBF7D0;border-radius:8px;padding:14px 18px;font-size:13px;color:var(--green);margin-bottom:6px;font-weight:600}
+.headline-note{font-size:12px;color:var(--slate);margin-bottom:16px;padding-left:4px;font-style:italic}
+
+.about-block{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:28px}
+.about-label{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:16px}
+.about-text{font-size:14px;line-height:1.8;color:var(--ink2)}
+.about-text p{margin-bottom:16px}
+.about-text p:last-child{margin-bottom:0}
+.bring-label{font-weight:600;color:var(--ink);margin-bottom:10px}
+.bring-item{padding:6px 0;font-size:14px;color:var(--ink2);line-height:1.6;border-bottom:1px solid var(--rule)}
+.bring-item:last-child{border-bottom:none}
+
+.exp-card{background:var(--white);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.exp-header{padding:16px 20px 12px;border-bottom:1px solid var(--rule)}
+.exp-title{font-size:15px;font-weight:600;color:var(--ink)}
+.exp-meta{font-size:12px;color:var(--slate);margin-top:3px}
+.exp-context{font-size:13px;color:var(--slate);padding:12px 20px;border-bottom:1px solid var(--rule);font-style:italic}
+.exp-body{padding:14px 20px}
+.exp-body ul{list-style:none;padding:0}
+.exp-body ul li{font-size:13.5px;color:var(--ink2);padding:5px 0 5px 16px;position:relative;border-bottom:1px solid var(--rule);line-height:1.55}
+.exp-body ul li:last-child{border-bottom:none}
+.exp-body ul li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--blue-mid)}
+.tools-line{font-size:12px;color:var(--slate);font-style:italic;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule)}
+.amber-callout{background:var(--amber-bg);border:1px solid #FDE68A;padding:10px 20px;font-size:12.5px;color:var(--amber)}
+.flag-callout{background:var(--red-bg);border:1px solid #FECACA;border-radius:8px;padding:12px 16px;font-size:12.5px;color:var(--red);margin-bottom:16px}
+
+.edu-card{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:18px 20px;margin-bottom:12px}
+.edu-degree{font-size:14px;font-weight:600;color:var(--ink)}
+.edu-school{font-size:13px;color:var(--slate);margin-top:2px}
+.edu-note{font-size:13px;color:var(--ink2);margin-top:8px;line-height:1.55}
+
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cert-item{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:12px 14px}
+.cert-name{font-size:13px;font-weight:600;color:var(--ink)}
+.cert-meta{font-size:12px;color:var(--slate);margin-top:2px}
+
+.pill-lg{display:inline-block;background:var(--blue);color:white;font-size:13px;font-weight:600;padding:8px 18px;border-radius:20px;margin:4px}
+.pill-sm{display:inline-block;background:var(--blue-pale);color:var(--blue);font-size:12px;padding:5px 12px;border-radius:14px;margin:3px;border:1px solid var(--blue-pale2)}
+.skill-group-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin:14px 0 6px}
+
+.lang-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px}
+.lang-card{background:var(--white);border:1px solid var(--rule);border-radius:8px;padding:14px}
+.lang-name{font-size:14px;font-weight:600;color:var(--ink)}
+.lang-level{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-top:2px}
+.lang-note{font-size:12px;color:var(--slate);margin-top:6px;line-height:1.5}
+
+.post-card{background:var(--white);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-bottom:20px}
+.post-header{background:var(--blue-pale);padding:12px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--blue-pale2)}
+.post-day{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.post-type{font-size:12px;color:var(--slate)}
+.post-body{padding:20px;font-size:14px;line-height:1.8;color:var(--ink2);white-space:pre-wrap}
+
+.company-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.company-card{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.company-name{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.company-type{font-size:11px;color:var(--slate);margin-bottom:10px}
+.company-field{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:3px;margin-top:8px}
+.company-val{font-size:12.5px;color:var(--ink2)}
+
+.outreach-template{background:var(--blue-pale);border:1px solid var(--blue-pale2);border-radius:8px;padding:16px 18px;font-size:13.5px;color:var(--ink2);line-height:1.7;margin-bottom:16px}
+.search-string{background:var(--ink);color:#93C5FD;border-radius:8px;padding:12px 16px;font-family:monospace;font-size:12.5px;margin-bottom:20px}
+
+.checklist-group{margin-bottom:24px}
+.checklist-group-label{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.checklist-item{display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.check-box{width:16px;height:16px;border:1.5px solid var(--rule);border-radius:4px;flex-shrink:0;margin-top:2px}
+.checklist-item span{font-size:13.5px;color:var(--ink2);line-height:1.55}
+.checklist-item strong{color:var(--ink)}
+
+.reco-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.reco-card{background:var(--white);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.reco-priority{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.reco-who{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.reco-msg{background:var(--blue-pale);border:1px solid var(--blue-pale2);border-radius:6px;padding:12px;font-size:13px;color:var(--ink2);line-height:1.65}
+
+@media(max-width:680px){
+  .cover{padding:40px 24px 36px}.cover-name{font-size:36px}
+  .container{padding:0 20px 80px}
+  .s01-grid,.two-grid,.four-grid,.company-grid,.lang-grid,.reco-grid,.cert-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-inner">
+    <div class="cover-kicker">Ark Abroad  LinkedIn Rebuild Playbook</div>
+    <div class="cover-name">Uzair Siddiqui</div>
+    <div class="cover-positioning">Construction management graduate who has read a drawing from both sides, as the architect who made it and the site coordinator who had to make it work. That combination is rare at graduate level and it is the thing that makes him worth calling.</div>
+    <div class="cover-chips">
+      <span class="chip chip-role">Project Coordinator</span>
+      <span class="chip chip-role">Estimator</span>
+      <span class="chip chip-role">Site Engineer</span>
+      <span class="chip chip-visa">485 Visa  Full Work Rights</span>
+      <span class="chip chip-city">Adelaide, SA</span>
+    </div>
+    <div class="cover-meta">Prepared July 2026  Confidential  Ark Abroad</div>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="section">
+  <div class="section-label">Section 01</div>
+  <div class="section-title">Where You Are Right Now</div>
+  <div class="s01-grid">
+    <div class="s01-card">
+      <div class="s01-card-title">Profile Score</div>
+      <div class="score-row"><span class="score-label">Headline</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:60%"></div></div><span class="score-val">6</span></div>
+      <div class="score-row"><span class="score-label">About Section</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:40%"></div></div><span class="score-val">4</span></div>
+      <div class="score-row"><span class="score-label">Experience</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:35%"></div></div><span class="score-val">3.5</span></div>
+      <div class="score-row"><span class="score-label">Skills</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:55%"></div></div><span class="score-val">5.5</span></div>
+      <div class="score-row"><span class="score-label">Visibility</span><div class="score-bar-bg"><div class="score-bar-fill" style="width:20%"></div></div><span class="score-val">2</span></div>
+    </div>
+    <div class="s01-card">
+      <div class="s01-card-title">What Is Costing You Interviews</div>
+      <ul class="gap-list">
+        <li>University of Adelaide shown as Feb 2023 to Dec 2025 on LinkedIn, resume says 2024 to 2025, three-year discrepancy raising credibility questions</li>
+        <li>DNC Studio role entirely missing from LinkedIn, removing one of your three construction roles</li>
+        <li>No project values anywhere, the AUD 9M Primecare Hospital and AUD 4M residential block are invisible to recruiters</li>
+        <li>About section ends with a broken bullet block pasted into prose, looks unfinished</li>
+        <li>NASA India student role clutters the profile with 3.5 years of dates, taking more space than actual work experience</li>
+        <li>LinkedIn URL contains a long alphanumeric suffix, hard to share and looks unpolished</li>
+        <li>No White Card certification listed</li>
+      </ul>
+    </div>
+    <div class="s01-card">
+      <div class="s01-card-title">What Is Working</div>
+      <ul class="work-list">
+        <li>Headline states role targets and tools clearly</li>
+        <li>CostX visible in both headline and About, a direct ATS keyword for estimator roles</li>
+        <li>Full Working Rights prominently placed in headline</li>
+        <li>Architecture background is visible and positions you differently from pure CM grads</li>
+        <li>Top skills (Site Coordination, Cost Planning) are correctly aligned to target roles</li>
+      </ul>
+    </div>
+  </div>
+  <div class="root-cause">The profile shows a generic construction grad. The resume shows someone who ran procurement on a AUD 9M hospital project and managed client mediation across design and site simultaneously. Those are two very different candidates. The profile needs to catch up to what you actually did.</div>
+</div>
+
+<hr class="rule">
+
+<div class="section">
+  <div class="section-label">Section 02</div>
+  <div class="section-title">Profile Foundations</div>
+  <div class="four-grid">
+    <div class="card">
+      <div class="card-title">Photo</div>
+      <p>Plain or lightly blurred background. Face fills at least 60% of the frame. Business casual, no hard hat unless it is a professional site photo. Natural light preferred. Minimum 800x800px.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Banner</div>
+      <p>Canva, dark background, 1584x396px. Use this exact text:</p>
+      <p><strong>Uzair Siddiqui | Construction Management | Project Coordination, Cost Planning, BOQs | CostX, Revit, AutoCAD | Adelaide, SA | Full Work Rights</strong></p>
+    </div>
+    <div class="card">
+      <div class="card-title">Profile URL</div>
+      <p><strong>Current:</strong> linkedin.com/in/mohammeduzair-siddiqui-07a3131aa</p>
+      <p><strong>Change to:</strong> linkedin.com/in/uzair-siddiqui-cm</p>
+      <p>Edit Profile, scroll to Contact Info, click the pencil next to your URL. Remove everything after the name.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">Open to Work (Recruiters Only)</div>
+      <p><strong>Titles:</strong> Project Coordinator, Estimator, Site Engineer, Contract Administrator, Site Coordinator, Construction Project Coordinator</p>
+      <p><strong>Location:</strong> Adelaide SA, Remote</p>
+      <p><strong>Work type:</strong> On-site and Hybrid. Set to Recruiters Only, not Everyone.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<div class="section">
+  <div class="section-label">Section 03</div>
+  <div class="section-title">Headline</div>
+
+  <div class="headline-before">Current: Master of Construction Management | Architecture Bachelors | Project Coordination and Execution | Cost Planning and BOQs | Full Working Rights in Australia</div>
+
+  <div class="headline-after">Primary: Project Coordinator | Construction Management and Architecture Graduate | Cost Planning, BOQs and CostX | Revit, AutoCAD | Adelaide, SA | Full Work Rights</div>
+  <div class="headline-note">Puts role title first where recruiters scan first, keeps CostX as a standalone keyword, consolidates both degrees into one phrase that reads cleanly.</div>
+
+  <div class="headline-after">Alternate: Trained as an architect. Retrained in construction management. Now looking for a project coordination role in Adelaide.</div>
+  <div class="headline-note">Pattern interrupt. Recruiters who read this will click to find out more because it tells a story in 15 words. Use this if the primary headline gets no recruiter views after two weeks.</div>
+</div>
+
+<hr class="rule">
+
+<div class="section">
+  <div class="section-label">Section 04</div>
+  <div class="section-title">About Section</div>
+  <p style="font-size:13px;color:var(--slate);margin-bottom:20px">Paste this into your LinkedIn About field exactly as written. Under 220 words. No bullet blocks. No em dashes.</p>
+
+  <div class="about-block">
+    <div class="about-label">Paste into LinkedIn  About</div>
+    <div class="about-text">
+      <p>Most architects hand over drawings and hope they survive contact with site. I spent two years on both sides of that handover.</p>
+      <p>At Archesign Studio in Bangalore I managed the full project lifecycle on a AUD 9M hospital extension, including site coordination, BOQ preparation, procurement, and contractor liaison. The work that mattered most was not the drawings. It was keeping the desk and the site in the same conversation when they disagreed, which was often. At DNC Studio I handled client relationships, procurement scheduling, and material delivery coordination on a mixed-use development valued at AUD 1.2M.</p>
+      <p>I completed a Master of Construction Management at the University of Adelaide in 2025, where I developed practical knowledge of Australian construction contracts, NCC compliance, cost planning, and WHS principles. I hold a White Card and am proficient in CostX, Revit, and AutoCAD.</p>
+      <div class="bring-label" style="margin-top:16px">What I bring:</div>
+      <div class="bring-item">BOQ preparation, material take-offs, and cost planning using CostX and Excel across healthcare, residential, and commercial projects</div>
+      <div class="bring-item">Site coordination and procurement experience on projects up to AUD 9M, with direct contractor and consultant liaison</div>
+      <div class="bring-item">Architecture training that gives me fluency in design documentation and the ability to identify buildability issues before they reach site</div>
+      <p style="margin-top:16px">Targeting Project Coordinator, Estimator, or Site Engineer roles in Adelaide. 485 visa, full Australian work rights.<br>siddiquimohammeduzair@gmail.com | 0481 944 528</p>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<div class="section">
+  <div class="section-label">Section 05</div>
+  <div class="section-title">Experience</div>
+
+  <div class="flag-callout">Critical fix before anything else: University of Adelaide is showing February 2023 to December 2025 on your LinkedIn. Your resume correctly shows 2024 to 2025. February 2023 is when you were still completing your architecture degree in Bangalore. Correct this now. A three-year Master of Construction Management raises immediate questions from any construction recruiter who knows the programme.</div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div class="exp-title">Junior Architect</div>
+      <div class="exp-meta">Archesign Studio  Bangalore, India  Sep 2022  Aug 2023</div>
+    </div>
+    <div class="exp-context">Archesign Studio is a Bangalore-based architecture and design practice delivering projects across residential, commercial, and healthcare sectors in South India.</div>
+    <div class="exp-body">
+      <ul>
+        <li>Coordinated site supervision, quality control, and contractor liaison on a AUD 9M hospital extension project for Primecare Hospitals, Bengaluru, managing compliance with specifications and safety requirements</li>
+        <li>Prepared project budgets, BOQs, and material take-offs across healthcare, commercial, and residential projects, computing cost outlines that factored material and labour inputs</li>
+        <li>Prepared risk management plans and ensured WHS compliance across active construction sites for the full duration of projects</li>
+        <li>Organised and directed planning, scheme development, and conceptualisation across residential and office building projects to meet client requirements and design aspirations</li>
+      </ul>
+      <div class="tools-line">Tools: AutoCAD, Revit, Excel, BOQ templates</div>
+    </div>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div class="exp-title">Junior Architect</div>
+      <div class="exp-meta">DNC Studio  Bangalore, India  Sep 2023  Jan 2024</div>
+    </div>
+    <div class="amber-callout">This role is missing from your LinkedIn. Add it now. It adds a third construction role and demonstrates client-handling and procurement experience on a separate project.</div>
+    <div class="exp-context">DNC Studio is a Bangalore architecture and interior design studio delivering mixed-use and residential projects for private clients.</div>
+    <div class="exp-body">
+      <ul>
+        <li>Managed client relationships on a AUD 1.2M mixed-use development, holding requirement meetings, presenting design proposals, and incorporating client feedback through the project lifecycle</li>
+        <li>Headed procurement processes including material scheduling, supplier negotiation, order placement, and delivery coordination at project milestones</li>
+        <li>Supervised conceptual and technical design and prepared detailed construction working drawings for the full project</li>
+      </ul>
+      <div class="tools-line">Tools: AutoCAD, SketchUp, Excel, Photoshop</div>
+    </div>
+  </div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div class="exp-title">Design Consultant (Freelance)</div>
+      <div class="exp-meta">Arien Design  Bangalore, India  Aug 2023  Jan 2024</div>
+    </div>
+    <div class="exp-context">Arien Design is a Bangalore-based design consultancy undertaking high-rise residential and commercial projects across South India.</div>
+    <div class="exp-body">
+      <ul>
+        <li>Developed construction working drawings including floor plans, sections, elevations, and technical detailing for a AUD 4M 25-storey residential block in Chittoor, complying with NBC India and BIS standards</li>
+        <li>Managed documentation standards across the project to meet client and regulatory requirements throughout the design phase</li>
+      </ul>
+      <div class="tools-line">Tools: AutoCAD, Revit, SketchUp</div>
+    </div>
+  </div>
+
+  <p style="font-size:13px;color:var(--slate);margin-top:12px">Note on NASA India role: Consolidate the Zonal President and Unit Secretary entries into a single line under Education or a volunteer section. Two separate date entries for a student association is taking more profile space than your actual work experience. One line is enough: "Zonal President (2021 to 2022) and Unit Secretary (2019 to 2021), National Association of Students of Architecture, India."</p>
+</div>
+
+<hr class="rule">
+
+<div class="section">
+  <div class="section-label">Section 06</div>
+  <div class="section-title">Education and Certifications</div>
+
+  <div class="edu-card">
+    <div class="edu-degree">Master of Construction Management</div>
+    <div class="edu-school">University of Adelaide  Adelaide, SA  2024 to 2025  GPA 5.5 / 7</div>
+    <div class="edu-note">Covered construction contracts and procurement, Australian Standards and NCC, cost planning and financial control, project planning and scheduling, and risk management and WHS principles. Awarded a 30% Global Citizens Scholarship. The University of Adelaide is a Group of Eight research university and one of the most respected institutions for construction management in South Australia.</div>
+  </div>
+
+  <div class="edu-card">
+    <div class="edu-degree">Bachelor of Architecture (BArch)</div>
+    <div class="edu-school">BMS School of Architecture  Bangalore, India  2018 to 2023  GPA 8 / 10</div>
+    <div class="edu-note">Architectural thesis focused on sustainable and green development. Elected 64th Zone President of the National Association for Students of Architecture, India. Recipient of Best Architectural Journal Award in 2019 and 2020. Top 50 finalist in the Annual NASA Design Competition in 2020 and 2021.</div>
+  </div>
+
+  <div style="margin-top:20px">
+    <div class="cert-grid">
+      <div class="cert-item">
+        <div class="cert-name">White Card</div>
+        <div class="cert-meta">General Construction Induction Training  Active</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">Global Citizens Scholarship</div>
+        <div class="cert-meta">University of Adelaide  30% tuition scholarship  2024</div>
+      </div>
+    </div>
+    <p style="font-size:12.5px;color:var(--slate);margin-top:12px">Add the White Card under Licences and Certifications on LinkedIn immediately. It is searched for by construction recruiters in SA and it confirms your eligibility to work on Australian construction sites. Without it, your profile looks like it may not have this requirement covered.</p>
+  </div>
+</div>
+
+<hr class="rule">
+
+<div class="section">
+  <div class="section-label">Section 07</div>
+  <div class="section-title">Skills and Languages</div>
+
+  <p style="font-size:13px;color:var(--slate);margin-bottom:14px">Pin these five first. They are what construction recruiters in Adelaide search for.</p>
+  <div style="margin-bottom:16px">
+    <span class="pill-lg">Construction Management</span>
+    <span class="pill-lg">Cost Planning</span>
+    <span class="pill-lg">Project Coordination</span>
+    <span class="pill-lg">AutoCAD</span>
+    <span class="pill-lg">CostX</span>
+  </div>
+
+  <div class="skill-group-label">Technical</div>
+  <div>
+    <span class="pill-sm">Autodesk Revit</span>
+    <span class="pill-sm">SketchUp</span>
+    <span class="pill-sm">MS Excel</span>
+    <span class="pill-sm">Photoshop</span>
+    <span class="pill-sm">Twinmotion</span>
+  </div>
+
+  <div class="skill-group-label">Domain</div>
+  <div>
+    <span class="pill-sm">BOQs and Material Take-offs</span>
+    <span class="pill-sm">Site Coordination</span>
+    <span class="pill-sm">Procurement</span>
+    <span class="pill-sm">Contract Administration</span>
+    <span class="pill-sm">NCC Compliance</span>
+    <span class="pill-sm">WHS</span>
+    <span class="pill-sm">Stakeholder Management</span>
+  </div>
+
+  <div class="skill-group-label">Methodology</div>
+  <div>
+    <span class="pill-sm">Risk Management</span>
+    <span class="pill-sm">Project Scheduling</span>
+    <span class="pill-sm">Construction Documentation</span>
+    <span class="pill-sm">Client Relationship Management</span>
+    <span class="pill-sm">Quality Control</span>
+  </div>
+
+  <div class="lang-grid">
+    <div class="lang-card">
+      <div class="lang-name">English</div>
+      <div class="lang-level">Full Professional</div>
+      <div class="lang-note">Primary working language across all professional and academic experience in Australia and India.</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Urdu</div>
+      <div class="lang-level">Native</div>
+      <div class="lang-note">Broadens communication reach with South Asian contractor and supplier communities present in the Adelaide construction market.</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Hindi</div>
+      <div class="lang-level">Professional</div>
+      <div class="lang-note">Relevant for working with Indian subcontractors and suppliers commonly engaged on Australian construction projects.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<div class="section">
+  <div class="section-label">Section 08</div>
+  <div class="section-title">Featured Section and Content</div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="card-title">What to Pin (Featured Section)</div>
+    <p><strong>Pin 1:</strong> Your Day 1 post once published. Pin it immediately after it goes live.</p>
+    <p><strong>Pin 2:</strong> Your University of Adelaide Master of Construction Management credential or any formal completion certificate. This is the Australian qualification recruiters are looking for and it should be one click away from your name.</p>
+    <p><strong>Pin 3:</strong> A photo or document from your portfolio, a site inspection, a working drawing, or a BOQ sample if you have one you can share. Something visual that proves you have done this work. A PDF of a sanitised project sheet works well.</p>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <span class="post-day">Day 1</span>
+      <span class="post-type">Professional Insight</span>
+    </div>
+    <div class="post-body">Most drawings do not survive first contact with a construction site.
+
+Not because the engineers got it wrong. Because the drawing was made at a desk, and the site has conditions nobody documented.
+
+I learned this working as a junior architect on a healthcare project in Bangalore. We would issue drawings, the contractor would come back with a problem, and the question was always: did the drawing fail, did the site change, or did nobody talk to each other?
+
+The answer was usually the third one.
+
+The best coordinators I observed were not the ones with the deepest technical knowledge. They were the ones who kept the desk and the site in the same conversation.
+
+That is a harder skill to find than it sounds.
+
+What is the most common breakdown you see between design and construction on a project?</div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <span class="post-day">Day 5</span>
+      <span class="post-type">Personal Truth</span>
+    </div>
+    <div class="post-body">I spent five years learning how to design buildings.
+
+Then I spent two years learning why that was not enough.
+
+As a junior architect in Bangalore I was doing what architects do. Drawings, specifications, client presentations. But I kept getting pulled into site visits, contractor meetings, material negotiations.
+
+At first I thought this was extra work. Then I realised it was the actual work.
+
+Design without understanding how something gets built is just a picture. The coordination, the procurement, the budget tracking, the site supervision, that is what turns a drawing into a building.
+
+I moved into construction management because I wanted to understand the whole process, not just my part of it.
+
+Construction is full of people who know one side of that gap. Fewer people know both.
+
+Have you ever crossed into a different part of the construction process and found it changed how you thought about your original role?</div>
+  </div>
+
+  <div class="post-card">
+    <div class="post-header">
+      <span class="post-day">Day 10</span>
+      <span class="post-type">Market Observation</span>
+    </div>
+    <div class="post-body">South Australia has a significant infrastructure pipeline underway right now.
+
+Health, housing, transport, defence. Projects that need people who can read a program, track a budget, and keep contractors and consultants aligned.
+
+Most construction graduates wait until they have two years of local experience before they start putting themselves in front of the people running these projects.
+
+The ones who move faster do not wait. They show up in the places where the work is being discussed, industry events, LinkedIn, introductions through the right people.
+
+Adelaide is a smaller market than Sydney or Melbourne. That cuts both ways. There are fewer roles, but there are also fewer degrees of separation between a graduate and the person making the hiring decision.
+
+What has worked best for you when breaking into a new construction market or a new city?</div>
+  </div>
+
+  <p style="font-size:13px;color:var(--slate);margin-top:8px">Post twice a week. Reply to every comment within the first 60 minutes. That is the full content requirement for now.</p>
+</div>
+
+<hr class="rule">
+
+<div class="section">
+  <div class="section-label">Section 09</div>
+  <div class="section-title">Who to Find and What to Say</div>
+
+  <div class="outreach-template">
+    <strong>Connection note template (under 300 characters):</strong><br><br>
+    "Hi [Name], I came across your profile while researching construction management roles in Adelaide. I am a University of Adelaide CM graduate with architecture and site coordination experience from India. Would value a brief conversation if you are open to it."
+  </div>
+
+  <div class="search-string">LinkedIn search: "Project Coordinator" OR "Estimator" OR "Contract Administrator" "Adelaide" filter: People, 2nd connections, Construction industry</div>
+
+  <div class="company-grid">
+    <div class="company-card">
+      <div class="company-name">Hansen Yuncken</div>
+      <div class="company-type">SA-based builder, public and commercial projects</div>
+      <div class="company-field">Roles to target</div>
+      <div class="company-val">Project Coordinator, Contract Administrator, Estimator</div>
+      <div class="company-field">Who to find</div>
+      <div class="company-val">Project Manager, Estimating Manager, Construction Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Lendlease</div>
+      <div class="company-type">Major national builder, health and government sectors</div>
+      <div class="company-field">Roles to target</div>
+      <div class="company-val">Graduate Project Coordinator, Site Coordinator, Estimator</div>
+      <div class="company-field">Who to find</div>
+      <div class="company-val">Project Manager, Graduate Program Lead, Operations Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Buildcorp</div>
+      <div class="company-type">Healthcare, education, and government builder</div>
+      <div class="company-field">Roles to target</div>
+      <div class="company-val">Project Coordinator, Site Engineer, Graduate Coordinator</div>
+      <div class="company-field">Who to find</div>
+      <div class="company-val">Project Director, Operations Manager, People and Culture Lead</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Sarah Constructions</div>
+      <div class="company-type">SA-based builder, residential and commercial</div>
+      <div class="company-field">Roles to target</div>
+      <div class="company-val">Site Coordinator, Project Coordinator, Contracts Administrator</div>
+      <div class="company-field">Who to find</div>
+      <div class="company-val">Construction Manager, Project Manager, Office Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">CPB Contractors</div>
+      <div class="company-type">National infrastructure and civil contractor</div>
+      <div class="company-field">Roles to target</div>
+      <div class="company-val">Graduate Engineer, Project Coordinator, Site Engineer</div>
+      <div class="company-field">Who to find</div>
+      <div class="company-val">Project Director, Graduate Recruitment, Engineering Manager</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Karidis Group</div>
+      <div class="company-type">SA-based developer and builder, residential</div>
+      <div class="company-field">Roles to target</div>
+      <div class="company-val">Project Coordinator, Estimator, Development Coordinator</div>
+      <div class="company-field">Who to find</div>
+      <div class="company-val">Development Manager, Contracts Manager, Director</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Kennett Builders</div>
+      <div class="company-type">SA-based builder, aged care and healthcare</div>
+      <div class="company-field">Roles to target</div>
+      <div class="company-val">Site Coordinator, Project Coordinator, Graduate Builder</div>
+      <div class="company-field">Who to find</div>
+      <div class="company-val">Project Manager, Construction Manager, Managing Director</div>
+    </div>
+    <div class="company-card">
+      <div class="company-name">Department for Infrastructure and Transport SA</div>
+      <div class="company-type">SA State Government infrastructure agency</div>
+      <div class="company-field">Roles to target</div>
+      <div class="company-val">Graduate Project Officer, Project Coordinator, Asset Coordinator</div>
+      <div class="company-field">Who to find</div>
+      <div class="company-val">Project Director, Infrastructure Delivery Manager, HR Recruitment</div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<div class="section">
+  <div class="section-label">Section 10</div>
+  <div class="section-title">In Order. Do Not Jump Ahead.</div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1  Foundations</div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Fix the University of Adelaide dates immediately.</strong> Change from February 2023 to December 2025 to the correct 2024 to 2025. This is the most damaging active error on the profile.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Clean the URL.</strong> Remove the numeric suffix. Update to linkedin.com/in/uzair-siddiqui-cm or similar clean format.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Replace top 3 skills.</strong> Check your current pinned skills and confirm the first five are: Construction Management, Cost Planning, Project Coordination, AutoCAD, CostX. Rearrange or swap if needed.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Set Open to Work</strong> to Recruiters Only using the six titles in Section 02.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Upload a new banner</strong> using the text in Section 02. Canva, dark background, 1584x396px.</span></div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1 to 2  Copy</div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Paste the About section</strong> from Section 04. Read it once after pasting to confirm no text was cut off.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Update experience bullets</strong> using the copy in Section 05. Start with Archesign Studio, the most substantial role.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Add DNC Studio</strong> as a missing role with the bullets and dates from Section 05.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Consolidate NASA India</strong> into one line under Education or Volunteer section as described in Section 05.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Add White Card</strong> under Licences and Certifications. Issuing body: SafeWork SA or your training provider. This is essential for construction recruiter searches.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Add all skills</strong> from Section 07. Pin Construction Management, Cost Planning, Project Coordination, AutoCAD, CostX in that order.</span></div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 1  Content</div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Publish Day 1 post</strong> from Section 08. Paste it exactly, no hashtags, no emojis. Post at 8am to 10am AEST Tuesday or Wednesday.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Set up Featured section.</strong> Pin your Day 1 post, your Master of Construction Management credential, and any portfolio sample or site photo you have available.</span></div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 3  Outreach</div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Find 5 people</strong> using the LinkedIn search string in Section 09. Send the connection note personalised with company name. Five per day, no more than 25 per week.</span></div>
+  </div>
+
+  <div class="checklist-group">
+    <div class="checklist-group-label">Day 5 and Day 10</div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Publish Day 5 post</strong> on Day 5. Same rules: morning, no hashtags, reply to comments within 60 minutes.</span></div>
+    <div class="checklist-item"><div class="check-box"></div><span><strong>Publish Day 10 post</strong> on Day 10. This carries the softest job-search signal of the three and is the one most likely to generate inbound from Adelaide construction contacts.</span></div>
+  </div>
+
+  <div class="card" style="margin-top:20px;margin-bottom:20px">
+    <div class="card-title">What Completing This Unlocks</div>
+    <p>Adelaide is a smaller market and that cuts both ways. You are correct that local experience is the hardest gap to close. But the profile as it stands is not giving the experience you do have its best chance. The AUD 9M Primecare Hospital project alone, positioned correctly, puts you ahead of most construction management graduates applying in Adelaide who have no project exposure at any scale. Once the profile accurately reflects what you did in India and the posts establish you as someone who understands Australian construction thinking, recruiters will have a reason to take the risk on a graduate without local experience. Expect meaningful recruiter views within the first two weeks of completing these changes. Outreach will likely move faster than passive applications given the relationship-driven nature of Adelaide's construction market.</p>
+  </div>
+
+  <div class="card-title" style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-bottom:14px">Recommendations</div>
+  <div class="reco-grid">
+    <div class="reco-card">
+      <div class="reco-priority">Priority 1</div>
+      <div class="reco-who">A senior architect or project manager from Archesign Studio who supervised the Primecare Hospital project</div>
+      <div class="reco-msg">"Hi [Name], I hope you are doing well. I am currently applying for construction management roles in Adelaide and would really appreciate a brief LinkedIn recommendation about the coordination and procurement work I did on the Primecare project. Even two or three sentences about how you saw me handle site coordination and BOQ work would make a real difference. I am happy to draft something if that is easier."</div>
+    </div>
+    <div class="reco-card">
+      <div class="reco-priority">Priority 2</div>
+      <div class="reco-who">Your supervisor or course coordinator at the University of Adelaide, Master of Construction Management</div>
+      <div class="reco-msg">"Hi [Name], I hope you are well. I am actively applying for project coordinator and estimator roles in Adelaide and would be grateful for a LinkedIn recommendation about my performance in the Master of Construction Management programme, particularly any coursework related to cost planning, contracts, or project delivery. A short note would carry significant weight for local employers. Thank you for considering it."</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
